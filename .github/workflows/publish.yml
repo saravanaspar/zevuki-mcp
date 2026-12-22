@@ -1,0 +1,23 @@
+name: Publish to the MCP Registry
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write # Signs in to the registry as this repository's owner. No stored key.
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get mcp-publisher
+        env:
+          VERSION: v1.8.28
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$VERSION" -R modelcontextprotocol/registry -p 'mcp-publisher_linux_amd64.tar.gz' -p 'registry_*_checksums.txt'
+          grep -h ' mcp-publisher_linux_amd64.tar.gz$' registry_*_checksums.txt | sha256sum -c -
+          tar xzf mcp-publisher_linux_amd64.tar.gz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
