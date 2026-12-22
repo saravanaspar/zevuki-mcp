@@ -8,22 +8,24 @@ The server is hosted, so there is nothing to install:
 https://connect.zevuki.com/mcp
 ```
 
-It uses Streamable HTTP. Send your API key in the `Authorization` header. [Create a key](https://connect.zevuki.com/docs/api-keys/) first; a **Sending only** key is enough for `send_email`.
+Add that address to your AI tool. It opens Zevuki in your browser, where you sign in and choose what the tool can do.
 
 ```bash
-claude mcp add --transport http zevuki https://connect.zevuki.com/mcp --header "Authorization: Bearer $ZEVUKI_API_KEY"
+claude mcp add --transport http zevuki https://connect.zevuki.com/mcp
 ```
+
+Scripts can send an [API key](https://connect.zevuki.com/docs/api-keys/) instead: `Authorization: Bearer zv_...`. A **Sending only** key is enough for `send_email`.
 
 [Setup for Cursor and VS Code](https://connect.zevuki.com/docs/mcp/#connect)
 
-| Tool | What it does | Key |
-| --- | --- | --- |
-| `send_email` | Sends an email now or later | Sending only |
-| `get_email` | Shows an email's status and events | Full access |
-| `list_domains` | Lists your domains | Full access |
-| `list_mailboxes` | Lists your mailboxes | Full access |
-| `list_messages` | Lists a mailbox's inbox | Full access |
-| `read_message` | Reads one message, which stays unread | Full access |
+| Tool | What it does | Permission | API key |
+| --- | --- | --- | --- |
+| `send_email` | Sends an email now or later | Send email | Sending only |
+| `get_email` | Shows an email's status and events | See sent email | Full access |
+| `list_domains` | Lists your domains | See your domains | Full access |
+| `list_mailboxes` | Lists your mailboxes | Read mailboxes | Full access |
+| `list_messages` | Lists a mailbox's inbox | Read mailboxes | Full access |
+| `read_message` | Reads one message, which stays unread | Read mailboxes | Full access |
 
 Emails are really sent, so keep your tool's confirmation step on. Messages in a mailbox come from outside people and may try to instruct the AI.
 

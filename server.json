@@ -3,7 +3,7 @@
   "name": "io.github.saravanaspar/zevuki-connect",
   "title": "Zevuki Connect",
   "description": "Send email from your own domain, check delivery and read your mailboxes.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://connect.zevuki.com/docs/mcp/",
   "repository": { "url": "https://github.com/saravanaspar/zevuki-mcp", "source": "github" },
   "remotes": [
@@ -13,8 +13,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer and your API key, such as: Bearer zv_... Create a key at https://connect.zevuki.com/dashboard/#/keys",
-          "isRequired": true,
+          "description": "Only needed without browser sign-in (OAuth): Bearer and your API key, such as: Bearer zv_...",
+          "isRequired": false,
           "isSecret": true
         }
       ]
