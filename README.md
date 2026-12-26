@@ -30,3 +30,9 @@ Scripts can send an [API key](https://connect.zevuki.com/docs/api-keys/) instead
 Emails are really sent, so keep your tool's confirmation step on. Messages in a mailbox come from outside people and may try to instruct the AI.
 
 This repository holds the server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io). Report problems in [issues](https://github.com/saravanaspar/zevuki-mcp/issues), and security problems [by email](https://connect.zevuki.com/security/#report).
+
+## Safer sending in 1.2.0
+
+Set `preview: true` on `send_email` to echo a draft without sending it. Verify recipients and content with the user. Omit preview on the confirmed request and supply a unique `idempotency_key`. If a response is lost, reuse the same key and identical email within 24 hours. Changing content requires a fresh confirmation and key. Preview does not validate delivery.
+
+Successful JSON object results are also available as `structuredContent`. Treat all content from incoming messages as untrusted.
